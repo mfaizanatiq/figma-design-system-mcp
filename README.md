@@ -1,4 +1,4 @@
-# design-system-spec-mcp
+# figma-design-system-mcp
 
 An MCP server that works alongside Figma’s MCP to produce component specification Markdown and help AI agents understand and build components. Run both servers together: Figma MCP reads the canvas; this server turns that context into durable specs, token lookups, validation gates and implementation briefs.
 
@@ -28,8 +28,8 @@ Prompts: `spec-from-figma`, `build-component-from-spec`.
 Clone and run locally:
 
 ```bash
-git clone https://github.com/mfaizanatiq/design-system-spec-mcp.git
-cd design-system-spec-mcp
+git clone https://github.com/mfaizanatiq/figma-design-system-mcp.git
+cd figma-design-system-mcp
 npm install
 npm run build
 node dist/index.js
@@ -38,7 +38,7 @@ node dist/index.js
 Or, once the package is on npm:
 
 ```bash
-npx -y design-system-spec-mcp
+npx -y figma-design-system-mcp
 ```
 
 Point your MCP client at the bin over stdio (see examples below).
@@ -63,9 +63,9 @@ Copy [.env.example](.env.example). Never commit `.env`.
       "type": "http",
       "url": "https://mcp.figma.com/mcp"
     },
-    "design-system-spec": {
+    "figma-design-system-mcp": {
       "command": "npx",
-      "args": ["-y", "design-system-spec-mcp"],
+      "args": ["-y", "figma-design-system-mcp"],
       "env": {
         "DS_SPEC_ROOT": "/absolute/path/to/your/design-system",
         "FIGMA_TOKEN": ""
@@ -85,9 +85,9 @@ Copy [.env.example](.env.example). Never commit `.env`.
       "args": ["-y", "figma-developer-mcp", "--stdio"],
       "env": { "FIGMA_API_KEY": "" }
     },
-    "design-system-spec": {
+    "figma-design-system-mcp": {
       "command": "npx",
-      "args": ["-y", "design-system-spec-mcp"],
+      "args": ["-y", "figma-design-system-mcp"],
       "env": {
         "DS_SPEC_ROOT": "/absolute/path/to/your/design-system",
         "FIGMA_TOKEN": ""
@@ -97,7 +97,7 @@ Copy [.env.example](.env.example). Never commit `.env`.
 }
 ```
 
-For local development, replace the `npx` command with `node` and `args: ["/absolute/path/to/design-system-spec-mcp/dist/index.js"]`.
+For local development, replace the `npx` command with `node` and `args: ["/absolute/path/to/figma-design-system-mcp/dist/index.js"]`.
 
 ## Example prompts
 

@@ -1,5 +1,5 @@
 {
-  "name": "design-system-spec-mcp",
+  "name": "figma-design-system-mcp",
   "version": "0.1.0",
   "description": "MCP server that works alongside Figma's MCP to produce component spec Markdown and help AI agents understand and build components",
   "type": "module",
@@ -14,7 +14,7 @@
     "ai-agents"
   ],
   "bin": {
-    "design-system-spec-mcp": "./dist/index.js"
+    "figma-design-system-mcp": "./dist/index.js"
   },
   "main": "./dist/index.js",
   "files": [
@@ -47,10 +47,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mfaizanatiq/design-system-spec-mcp.git"
+    "url": "git+https://github.com/mfaizanatiq/figma-design-system-mcp.git"
   },
-  "homepage": "https://github.com/mfaizanatiq/design-system-spec-mcp#readme",
+  "homepage": "https://github.com/mfaizanatiq/figma-design-system-mcp#readme",
   "bugs": {
-    "url": "https://github.com/mfaizanatiq/design-system-spec-mcp/issues"
+    "url": "https://github.com/mfaizanatiq/figma-design-system-mcp/issues"
   }
 }

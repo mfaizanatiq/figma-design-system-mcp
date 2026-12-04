@@ -6,7 +6,7 @@
 AI client (Cursor / Claude Desktop / …)
         │  stdio MCP
         ▼
-design-system-spec-mcp
+figma-design-system-mcp
         │
         ├── LocalSource  → specs/*.md + tokens/*.json
         └── FigmaSource  → normalise design-context JSON
@@ -58,4 +58,4 @@ Suggested future adapters: Storybook (CSF), Tokens Studio exports, code-first pr
 
 ## Build
 
-TypeScript ESM → `tsc` → `dist/`. The bin entry `design-system-spec-mcp` runs `dist/index.js` over stdio.
+TypeScript ESM → `tsc` → `dist/`. The bin entry `figma-design-system-mcp` runs `dist/index.js` over stdio.

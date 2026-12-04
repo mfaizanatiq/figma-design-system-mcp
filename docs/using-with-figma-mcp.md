@@ -1,6 +1,6 @@
 # Using alongside Figma MCP
 
-This server is designed to run **next to** Figma’s own MCP server. Figma MCP reads the canvas; design-system-spec-mcp turns that context into durable component specs and implementation briefs.
+This server is designed to run **next to** Figma’s own MCP server. Figma MCP reads the canvas; figma-design-system-mcp turns that context into durable component specs and implementation briefs.
 
 ## Typical workflow
 
@@ -13,7 +13,7 @@ This server is designed to run **next to** Figma’s own MCP server. Figma MCP r
 
 ## What each server owns
 
-| Concern | Figma MCP | design-system-spec-mcp |
+| Concern | Figma MCP | figma-design-system-mcp |
 | --- | --- | --- |
 | Live selection / nodes | yes | no |
 | Design-context capture | yes | normalises what you pass in |

@@ -12,7 +12,7 @@ import { buildImplementationBrief, type Framework } from './generator/implementa
 import { validateSpec } from './validator/validate.js';
 import { REQUIRED_SECTIONS } from './format.js';
 
-export const SERVER_NAME = 'design-system-spec-mcp';
+export const SERVER_NAME = 'figma-design-system-mcp';
 export const SERVER_VERSION = '0.1.0';
 
 export function createServer(ctx: AppContext = createAppContext()): McpServer {
@@ -339,7 +339,7 @@ export function createServer(ctx: AppContext = createAppContext()): McpServer {
           content: {
             type: 'text' as const,
             text: [
-              'You have design-system-spec-mcp and Figma MCP available together.',
+              'You have figma-design-system-mcp and Figma MCP available together.',
               component ? `Target component: ${component}.` : 'Identify the component from the Figma selection.',
               '',
               '1. Use Figma MCP to read the selected component / component set (design context, metadata, variables).',

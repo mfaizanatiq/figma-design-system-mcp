@@ -7,9 +7,9 @@
         "FIGMA_API_KEY": ""
       }
     },
-    "design-system-spec": {
+    "figma-design-system-mcp": {
       "command": "npx",
-      "args": ["-y", "design-system-spec-mcp"],
+      "args": ["-y", "figma-design-system-mcp"],
       "env": {
         "DS_SPEC_ROOT": "/absolute/path/to/your/design-system",
         "FIGMA_TOKEN": ""
