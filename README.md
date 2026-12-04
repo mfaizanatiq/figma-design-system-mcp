@@ -25,16 +25,20 @@ Prompts: `spec-from-figma`, `build-component-from-spec`.
 
 ## Quick start
 
+Clone and run locally:
+
 ```bash
+git clone https://github.com/mfaizanatiq/design-system-spec-mcp.git
+cd design-system-spec-mcp
 npm install
 npm run build
 node dist/index.js
 ```
 
-Or after publish:
+Or, once the package is on npm:
 
 ```bash
-npx design-system-spec-mcp
+npx -y design-system-spec-mcp
 ```
 
 Point your MCP client at the bin over stdio (see examples below).
