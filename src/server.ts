@@ -29,7 +29,11 @@ export function createServer(ctx: AppContext = createAppContext()): McpServer {
     async () => {
       try {
         const items = await ctx.source.listComponents();
-        return jsonOk({ count: items.length, components: items });
+        return jsonOk({
+          count: items.length,
+          components: items,
+          ...(ctx.specRootWarning ? { warning: ctx.specRootWarning } : {}),
+        });
       } catch (error) {
         return fail(error);
       }
@@ -65,6 +69,11 @@ export function createServer(ctx: AppContext = createAppContext()): McpServer {
         }
         return ok(spec.raw);
       } catch (error) {
+        if (ctx.specRootWarning) {
+          const base =
+            error instanceof Error ? error.message : typeof error === 'string' ? error : 'The request failed.';
+          return fail(`${base} ${ctx.specRootWarning}`);
+        }
         return fail(error);
       }
     },
@@ -99,6 +108,7 @@ export function createServer(ctx: AppContext = createAppContext()): McpServer {
             component: t.component,
             description: t.description,
           })),
+          ...(ctx.specRootWarning ? { warning: ctx.specRootWarning } : {}),
         });
       } catch (error) {
         return fail(error);
@@ -135,13 +145,21 @@ export function createServer(ctx: AppContext = createAppContext()): McpServer {
     {
       title: 'Generate spec from Figma',
       description:
-        'Accept Figma MCP / design-context JSON and produce a draft component spec Markdown. Missing facts become TODO markers; values are never invented. Optionally fetch a node via Figma REST when FIGMA_TOKEN is set.',
+        'Produce a draft component spec from Figma MCP output. Accepts: (1) structured design-context JSON, (2) get_metadata XML, (3) get_design_context React/Tailwind code or markdown, (4) MCP content arrays/objects with text parts, or a combination. Optional variables from get_variable_defs. Recommended workflow: call get_metadata for variants/structure, get_design_context for styling, get_variable_defs for tokens, then pass them together. Extraction is heuristic — review the draft. Missing facts become TODO markers; values are never invented. Returns JSON with id, missing, markdown (pass markdown to validate_spec / write_spec), and optional warning. Optionally fetch a node via Figma REST when FIGMA_TOKEN is set.',
       inputSchema: {
         context: z
-          .union([z.string(), z.record(z.unknown())])
-          .describe('Design-context JSON object or string from Figma MCP / get_design_context / get_metadata.'),
+          .union([z.string(), z.record(z.unknown()), z.array(z.unknown())])
+          .describe(
+            'Design context: structured JSON, get_metadata XML string, get_design_context code/markdown, MCP content array/object, or concatenated text.',
+          ),
         fileKey: z.string().optional().describe('Figma file key. Use FILE_KEY as a placeholder when unknown.'),
         nodeId: z.string().optional().describe('Figma node id, e.g. 1:2.'),
+        variables: z
+          .union([z.string(), z.record(z.unknown())])
+          .optional()
+          .describe(
+            'Optional get_variable_defs output: JSON map like {"color/action/primary":"#3b82f6"} or line-oriented path: value text.',
+          ),
         fetchRemote: z
           .boolean()
           .optional()
@@ -149,7 +167,7 @@ export function createServer(ctx: AppContext = createAppContext()): McpServer {
       },
       annotations: { readOnlyHint: true },
     },
-    async ({ context, fileKey, nodeId, fetchRemote }) => {
+    async ({ context, fileKey, nodeId, variables, fetchRemote }) => {
       try {
         let mergedContext: unknown = context;
         if (fetchRemote) {
@@ -158,7 +176,12 @@ export function createServer(ctx: AppContext = createAppContext()): McpServer {
           const remote = await ctx.figma.fetchNode(key, node);
           mergedContext = { local: typeof context === 'string' ? safeParse(context) : context, remote };
         }
-        const normalised = ctx.figma.normalise({ context: mergedContext, fileKey, nodeId });
+        const normalised = ctx.figma.normalise({
+          context: mergedContext,
+          fileKey,
+          nodeId,
+          variables,
+        });
         const draft = generateSpecFromContext(normalised);
         return ok(
           JSON.stringify(
@@ -166,6 +189,7 @@ export function createServer(ctx: AppContext = createAppContext()): McpServer {
               id: draft.id,
               missing: draft.missing,
               markdown: draft.markdown,
+              ...(normalised.warning ? { warning: normalised.warning } : {}),
             },
             null,
             2,
@@ -342,10 +366,10 @@ export function createServer(ctx: AppContext = createAppContext()): McpServer {
               'You have figma-design-system-mcp and Figma MCP available together.',
               component ? `Target component: ${component}.` : 'Identify the component from the Figma selection.',
               '',
-              '1. Use Figma MCP to read the selected component / component set (design context, metadata, variables).',
-              '2. Call generate_spec_from_figma with that JSON. Do not invent missing values.',
-              '3. Call validate_spec on the draft and resolve every error.',
-              '4. Optionally write_spec when the draft is ready for review.',
+              '1. Use Figma MCP: get_metadata for variants/structure, get_design_context for styling, get_variable_defs for tokens.',
+              '2. Call generate_spec_from_figma with those outputs together (context + optional variables). Argument: context (required), optional fileKey, nodeId, variables. Do not invent missing values. Extraction is heuristic — review the draft.',
+              '3. The tool returns JSON with id, missing, markdown (and optional warning). Pass markdown to validate_spec; resolve every error.',
+              '4. Optionally write_spec with id and markdown when the draft is ready for review.',
               '5. Keep one Markdown file per component; treat the spec as source of truth for implementation.',
             ].join('\n'),
           },

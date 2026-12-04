@@ -1,0 +1,9 @@
+<frame id="12:34" name="Button" x="0" y="0" width="120" height="40">
+  <symbol id="12:35" name="variant=primary, size=md, state=default" x="0" y="0" width="120" height="40" />
+  <symbol id="12:36" name="variant=primary, size=md, state=hover" x="0" y="50" width="120" height="40" />
+  <symbol id="12:37" name="variant=primary, size=sm, state=default" x="0" y="100" width="96" height="32" />
+  <symbol id="12:38" name="variant=secondary, size=md, state=default" x="0" y="150" width="120" height="40" />
+  <symbol id="12:39" name="variant=secondary, size=md, state=disabled" x="0" y="200" width="120" height="40" />
+  <text id="12:40" name="Label" x="16" y="10" width="88" height="20" />
+  <vector id="12:41" name="leading-icon" x="8" y="12" width="16" height="16" />
+</frame>

@@ -1,0 +1,7 @@
+<frame id="20:1" name="Switch" x="0" y="0" width="52" height="32">
+  <symbol id="20:2" name="checked=true, state=default" x="0" y="0" width="52" height="32" />
+  <symbol id="20:3" name="checked=false, state=default" x="0" y="40" width="52" height="32" />
+  <symbol id="20:4" name="checked=true, state=disabled" x="0" y="80" width="52" height="32" />
+  <rectangle id="20:5" name="track" x="0" y="4" width="52" height="24" />
+  <ellipse id="20:6" name="thumb" x="4" y="6" width="20" height="20" />
+</frame>

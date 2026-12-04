@@ -1,0 +1,23 @@
+# Design context (synthetic)
+
+const Button = ({ variant = "primary", size = "md", disabled }) => (
+  <button
+    className="bg-[var(--color-action-primary-background,#3b82f6)] rounded-[var(--radius-md,8px)] px-[16px] py-[8px] text-[14px] leading-[20px] font-[600] text-[#0f172a] gap-[8px] border-[1px] border-[#e2e8f0] shadow-[0_1px_2px_rgba(0,0,0,0.08)] hover:opacity-90 focus:ring-2 disabled:opacity-50"
+    data-node-id="12:34"
+    data-name="Button root"
+    disabled={disabled}
+  >
+    <span data-name="label">Label</span>
+  </button>
+);
+
+type ButtonProps = {
+  variant?: 'primary' | 'secondary';
+  size?: 'sm' | 'md' | 'lg';
+  disabled?: boolean;
+};
+
+Variables:
+color/action/primary/background: #3b82f6
+radius/md: 8px
+space/400: 16px

@@ -1,0 +1,14 @@
+export function Switch({ checked = false, disabled }) {
+  return (
+    <button
+      role="switch"
+      aria-checked={checked}
+      className="w-[52px] h-[32px] rounded-[var(--radius-full,9999px)] bg-[#94a3b8] p-[2px] disabled:opacity-48"
+      data-node-id="20:1"
+      data-name="Switch root"
+      disabled={disabled}
+    >
+      <span data-name="thumb" className="bg-[#ffffff] rounded-[9999px] w-[20px] h-[20px]" />
+    </button>
+  );
+}

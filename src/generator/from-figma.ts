@@ -23,6 +23,11 @@ export function generateSpecFromContext(ctx: NormalisedDesignContext): {
   const name = ctx.name || 'Unnamed component';
   const id = toSpecId(name);
 
+  const sizeHints = ctx.rawNotes.filter((n) => isSizeHint(n));
+  const narrativeNotes = ctx.rawNotes.filter((n) => !isSizeHint(n));
+  // Size hints must never become the summary — use a draft placeholder instead.
+  const summary = narrativeNotes[0] || 'TODO: one-line summary';
+
   const fm: SpecFrontMatter = {
     library: 'Example Design System',
     component: name,
@@ -31,7 +36,7 @@ export function generateSpecFromContext(ctx: NormalisedDesignContext): {
     updated: today(),
     status: 'draft',
     category: 'uncategorised',
-    summary: ctx.rawNotes[0] || `Draft generated from design context for ${name}.`,
+    summary,
     figmaFile: ctx.fileKey || 'FILE_KEY',
     figmaNode: ctx.nodeId || '1:2',
     variants: ctx.variants.length || 0,
@@ -40,9 +45,16 @@ export function generateSpecFromContext(ctx: NormalisedDesignContext): {
 
   const missing = [...ctx.missing];
 
-  const purpose = [
-    ctx.rawNotes.length ? ctx.rawNotes.join('\n\n') : todo('purpose and usage context not present in design-context'),
-  ].join('\n');
+  const purposeParts: string[] = [];
+  if (narrativeNotes.length) {
+    purposeParts.push(narrativeNotes.join('\n\n'));
+  } else {
+    purposeParts.push(todo('purpose and usage context not present in design-context'));
+  }
+  if (sizeHints.length) {
+    purposeParts.push(['### Hints', ...unique(sizeHints).map((h) => `- ${h}`)].join('\n'));
+  }
+  const purpose = purposeParts.join('\n\n');
 
   const anatomy =
     ctx.anatomy.length > 0
@@ -189,6 +201,14 @@ ${acceptance}
 `;
 
   return { id, markdown: markdown.trim() + '\n', missing };
+}
+
+function isSizeHint(note: string): boolean {
+  return /^size hint:/i.test(note.trim());
+}
+
+function unique(items: string[]): string[] {
+  return [...new Set(items)];
 }
 
 function toPascal(name: string): string {

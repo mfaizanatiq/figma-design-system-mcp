@@ -19,12 +19,21 @@ export interface Source {
 }
 
 export interface DesignContextInput {
-  /** Raw JSON string or object from Figma MCP / design-context tools. */
+  /**
+   * Design context from Figma MCP or an agent:
+   * structured JSON, get_metadata XML, get_design_context code/markdown,
+   * MCP content arrays/objects, or a combination.
+   */
   context: unknown;
-  /** Optional file key when fetching via REST. */
+  /** Optional file key when fetching via REST. Use FILE_KEY when unknown. */
   fileKey?: string;
   /** Optional node id when fetching via REST. */
   nodeId?: string;
+  /**
+   * Optional get_variable_defs output: JSON object/string map like
+   * `{"color/action/primary":"#3b82f6"}` or line-oriented `path: value` text.
+   */
+  variables?: unknown;
 }
 
 export interface NormalisedDesignContext {
@@ -43,4 +52,6 @@ export interface NormalisedDesignContext {
   textLayers: string[];
   rawNotes: string[];
   missing: string[];
+  /** Non-fatal note about heuristic extraction or sparse input. */
+  warning?: string;
 }

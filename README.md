@@ -14,14 +14,17 @@ One Markdown file per component is the shared contract for designers, developers
 | `get_component_spec` | yes | Full Markdown, or one named section |
 | `get_tokens_by_role` | yes | Filter tokens by role / component / category / prefix |
 | `scaffold_spec` | yes | Empty standard-format draft for a new name |
-| `generate_spec_from_figma` | yes | Design-context JSON → draft spec (TODOs for gaps) |
+| `generate_spec_from_figma` | yes | Figma MCP outputs (JSON, `get_metadata` XML, `get_design_context` code/markdown, optional `variables`) → draft; returns JSON `{ id, missing, markdown }` (TODOs for gaps; heuristic — review) |
 | `validate_spec` | yes | Section, front matter, token, state, a11y, content gates |
 | `get_implementation_brief` | yes | Spec → props, states, tokens, tests, acceptance |
 | `write_spec` | no | Write Markdown into `DS_SPEC_ROOT/specs` (path-guarded) |
 
 Resources: `spec://format`, `spec://tokens`, `spec://{id}` (e.g. `spec://button`).
 
-Prompts: `spec-from-figma`, `build-component-from-spec`.
+Prompts:
+
+- `spec-from-figma` — optional argument `component`
+- `build-component-from-spec` — required `id`, optional `framework`
 
 ## Quick start
 
@@ -47,10 +50,12 @@ Point your MCP client at the bin over stdio (see examples below).
 
 | Variable | Required | Description |
 | --- | --- | --- |
-| `DS_SPEC_ROOT` | no | Folder with `specs/` and `tokens/`. Defaults to the bundled examples. |
+| `DS_SPEC_ROOT` | no | Folder with `specs/` and `tokens/`. Defaults to the bundled examples. Replace the placeholder path in example configs with a real absolute path, or omit/unset the variable to use the bundled examples. Whitespace-only values are treated as unset. |
 | `FIGMA_TOKEN` | no | Figma personal access token for optional REST node fetch. |
 
 Copy [.env.example](.env.example). Never commit `.env`.
+
+JSON MCP configs cannot hold comments: the `/absolute/path/to/your/design-system` value in the examples below is a placeholder — replace it, or remove `DS_SPEC_ROOT` so the server uses the bundled `specs/` and `tokens/`. Leaving the placeholder as-is points at a missing folder and yields empty component lists.
 
 ## Cursor + Claude Desktop (alongside Figma MCP)
 
@@ -101,7 +106,9 @@ For local development, replace the `npx` command with `node` and `args: ["/absol
 
 ## Example prompts
 
-- “Using Figma MCP on the selected component set, generate a draft spec with `generate_spec_from_figma`, then `validate_spec`.”
+- “Using Figma MCP: call `get_metadata`, `get_design_context`, and `get_variable_defs` on the selection, then `generate_spec_from_figma` with that `context` (and `variables`). Pass the returned `markdown` to `validate_spec`.”
+- “Run the `spec-from-figma` prompt with `component` set to Button.”
+- “Run `build-component-from-spec` with `id` `button` and `framework` `react`.”
 - “List components, get the Button spec’s Accessibility section, then give me a React implementation brief.”
 - “Scaffold a spec for Search field, fill Token bindings from `get_tokens_by_role`, validate, then write it.”
 
@@ -115,7 +122,7 @@ Bundled examples: Button, Text field, Checkbox, Card, Dialog under `specs/`, wit
 
 ## Architecture / extending
 
-Pluggable sources: `LocalSource` for disk Markdown + W3C-style tokens; `FigmaSource` to normalise design-context JSON (and optionally fetch via REST). Add Storybook or Tokens Studio adapters behind the same `Source` interface. Details: [docs/architecture.md](docs/architecture.md) and [docs/using-with-figma-mcp.md](docs/using-with-figma-mcp.md).
+Pluggable sources: `LocalSource` for disk Markdown + W3C-style tokens; `FigmaSource` to normalise Figma MCP outputs — structured JSON, `get_metadata` XML, `get_design_context` code/markdown, MCP text envelopes, and `get_variable_defs` maps (and optionally fetch via REST). Add Storybook or Tokens Studio adapters behind the same `Source` interface. Details: [docs/architecture.md](docs/architecture.md) and [docs/using-with-figma-mcp.md](docs/using-with-figma-mcp.md).
 
 ## Scripts
 

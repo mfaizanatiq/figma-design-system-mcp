@@ -1,5 +1,5 @@
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
-import { basename, extname, join, resolve, sep } from 'node:path';
+import { access, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { basename, dirname, extname, join, resolve, sep } from 'node:path';
 import { parseSpecMarkdown, toSpecId, type ParsedSpec } from '../parser/markdown.js';
 import { parseTokenDocument, type TokenIndex } from '../parser/tokens.js';
 import type { ComponentSummary, Source } from './types.js';
@@ -63,6 +63,18 @@ export class LocalSource implements Source {
     const slug = toSpecId(id);
     if (!slug) throw new Error('Component id is empty after sanitisation.');
     const target = this.safeSpecPath(slug);
+    const root = resolve(dirname(this.specsPath));
+    try {
+      await access(root);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+        throw new Error(
+          `DS_SPEC_ROOT "${root}" does not exist. Create specs/ and tokens/ there, or unset DS_SPEC_ROOT to use the bundled examples.`,
+        );
+      }
+      throw error;
+    }
+    // Create specs/ inside an existing root; do not create the root itself.
     await mkdir(this.specsPath, { recursive: true });
     // Validate parse before writing
     parseSpecMarkdown(markdown, slug);

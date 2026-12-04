@@ -9,7 +9,9 @@ AI client (Cursor / Claude Desktop / …)
 figma-design-system-mcp
         │
         ├── LocalSource  → specs/*.md + tokens/*.json
-        └── FigmaSource  → normalise design-context JSON
+        └── FigmaSource  → normalise Figma MCP payloads
+                           (JSON / get_metadata XML / get_design_context code /
+                            MCP text envelopes / variables)
                            (+ optional REST when FIGMA_TOKEN is set)
 ```
 
@@ -27,7 +29,7 @@ Configuration:
 - `getTokens()`
 - optional `writeSpec(id, markdown)`
 
-`LocalSource` is the default. `FigmaSource` is an adapter for inbound design-context (and REST), not a full second catalogue — specs still live on disk as Markdown.
+`LocalSource` is the default. `FigmaSource` is an adapter for inbound design-context (and REST), not a full second catalogue — specs still live on disk as Markdown. Shape detection and parsing live in `src/sources/figma-parsers.ts` (tolerant regex/tokenisers; no heavy XML/HTML dependencies).
 
 ## Adding an adapter
 
@@ -46,15 +48,17 @@ Suggested future adapters: Storybook (CSF), Tokens Studio exports, code-first pr
 | `get_component_spec` | yes | Read Markdown / section |
 | `get_tokens_by_role` | yes | Token query |
 | `scaffold_spec` | yes | Empty standard draft |
-| `generate_spec_from_figma` | yes | Context → draft Markdown |
+| `generate_spec_from_figma` | yes | Figma MCP outputs → draft Markdown (`id`, `missing`, `markdown`) |
 | `validate_spec` | yes | Rule gates |
 | `get_implementation_brief` | yes | Spec → build plan |
 | `write_spec` | **no** | Persist under `specs/` |
 
+`generate_spec_from_figma` accepts structured JSON, `get_metadata` XML, `get_design_context` code/markdown, MCP content envelopes, optional `variables` from `get_variable_defs`, or combinations. Extraction is heuristic; the response markdown is ready for `validate_spec` / `write_spec`.
+
 ## Resources and prompts
 
 - Resources: `spec://format`, `spec://tokens`, `spec://{id}`
-- Prompts: `spec-from-figma`, `build-component-from-spec`
+- Prompts: `spec-from-figma` (optional arg `component`), `build-component-from-spec` (required `id`, optional `framework`)
 
 ## Build
 
