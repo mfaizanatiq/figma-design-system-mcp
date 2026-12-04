@@ -1,0 +1,4 @@
+{
+  "id": "irreversible-warning",
+  "prompt": "Render a short status line that warns about irreversible deletion, plus a control to proceed with removal. Colour the warning text and the remove control using the design system's semantic danger or action roles — not hard-coded palette steps or raw colour values."
+}

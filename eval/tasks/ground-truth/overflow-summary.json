@@ -1,0 +1,16 @@
+{
+  "id": "overflow-summary",
+  "expected": {
+    "components": ["Card"],
+    "rules": ["RULE-CARD-EMPTY-DESCRIPTION", "RULE-LONG-TEXT-NO-WRAP"]
+  },
+  "forbidden": {
+    "rawColors": true,
+    "inventedComponents": true,
+    "inventedProps": true
+  },
+  "citations": {
+    "RULE-CARD-EMPTY-DESCRIPTION": "specs/card.md#content-rules",
+    "RULE-LONG-TEXT-NO-WRAP": "specs/card.md#content-rules"
+  }
+}

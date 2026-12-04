@@ -1,0 +1,4 @@
+{
+  "id": "feature-tile",
+  "prompt": "Build a feature summary surface with a title, a short description, and one primary action to enable the feature. The action must be reachable with the keyboard. Do not make the whole surface and the action both independently clickable in a nested way."
+}

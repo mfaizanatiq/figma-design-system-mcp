@@ -2,7 +2,7 @@
 library: Example Design System
 component: Card
 componentVersion: 1.0
-specRevision: 1
+specRevision: 2
 updated: 2026-12-04
 status: published
 category: layout
@@ -76,11 +76,17 @@ When not interactive, hover/focus apply only to nested controls.
 - Media must include alternative text when informative; decorative media uses empty alt.
 - Do not place more than two primary-emphasis buttons in Actions; prefer one primary and secondary/tertiary companions.
 - Localisation: title, description and action labels are externalised.
+- Empty: if description is absent, collapse its space; never show a placeholder dash unless product copy requires it.
+- Long text: title stays one line with ellipsis; description wraps to three lines then truncates.
+- Error / loading: status belongs in nested content (badge, skeleton), not as Card API variants.
+- RTL: media and actions mirror; elevation and radius stay direction-agnostic.
 
 ## Accessibility
 
 - Non-interactive cards are ordinary landmarks/regions; use a heading for the title (`h2`–`h4` as appropriate to the page outline).
 - Interactive cards: prefer a link or button wrapping the title rather than making the whole card a single ambiguous control. If the whole card is activatable, use a single focus stop and ensure nested buttons are excluded or carefully composed.
+- When Actions include a primary action, that action must be a keyboard-focusable control (Button or link) so it is reachable without a pointer.
+- Do not nest interactive controls inside an interactive Card root (`interactive` with nested Buttons or links that compete as separate targets). Prefer a non-interactive Card with an Actions slot, or a single interactive target without nested buttons.
 - Keyboard: interactive card activates with Enter; focus ring required.
 - Colour alone must not convey status; pair with text or icons that have accessible names.
 - Maintain text contrast AA on title and description.

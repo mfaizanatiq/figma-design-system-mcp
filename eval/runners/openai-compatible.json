@@ -1,0 +1,15 @@
+{
+  "id": "openai-compatible",
+  "description": "Single-shot chat completions against an OpenAI-compatible HTTP API. Uses BENCH_API_KEY, BENCH_BASE_URL (default https://api.openai.com/v1), BENCH_MODEL. Maps specs→specs-inline and types+specs→types+specs-inline (no MCP).",
+  "kind": "http",
+  "env": {
+    "apiKey": "BENCH_API_KEY",
+    "baseUrl": "BENCH_BASE_URL",
+    "model": "BENCH_MODEL"
+  },
+  "output": {
+    "kind": "stdoutFence",
+    "fence": "tsx"
+  },
+  "timeoutMs": 180000
+}

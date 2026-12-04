@@ -1,0 +1,16 @@
+{
+  "id": "signup-form",
+  "expected": {
+    "components": ["TextField", "Checkbox", "Button"],
+    "props": {
+      "TextField": { "type": "email" },
+      "Button": { "type": "submit" }
+    },
+    "a11y": ["input-accessible-name", "checkbox-label"]
+  },
+  "forbidden": {
+    "rawColors": true,
+    "inventedComponents": true,
+    "inventedProps": true
+  }
+}

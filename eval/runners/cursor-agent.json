@@ -1,0 +1,17 @@
+{
+  "id": "cursor-agent",
+  "description": "Cursor headless agent CLI (print mode). MCP approved for specs / types+specs when .cursor/mcp.json is present. Contexts: none (no types), agents-md, types, specs, types+specs. On darwin, wraps the CLI in sandbox-exec so the agent cannot read this repo, its parent projects folder, or the Cursor project cache.",
+  "command": "~/.local/bin/cursor-agent -p --force --trust --approve-mcps --output-format text --workspace {workdir} {promptFile}",
+  "output": {
+    "kind": "file",
+    "path": "Solution.tsx",
+    "fallbackStdoutFence": "tsx"
+  },
+  "timeoutMs": 600000,
+  "sandbox": {
+    "type": "macos-sandbox-exec",
+    "denyRead": ["{repoRoot}", "{repoParent}", "{cursorProjectCache}"],
+    "allowStaging": true,
+    "_denyReadNote": "Extend denyRead with host-specific absolute or ~ paths (e.g. ~/.codex) — do not hard-code machine paths in the default list. CLI: --deny-read <path> (repeatable)."
+  }
+}

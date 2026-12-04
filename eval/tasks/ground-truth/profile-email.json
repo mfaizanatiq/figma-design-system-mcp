@@ -1,0 +1,15 @@
+{
+  "id": "profile-email",
+  "expected": {
+    "components": ["TextField"],
+    "props": {
+      "TextField": { "type": "email", "required": true }
+    },
+    "a11y": ["input-accessible-name"]
+  },
+  "forbidden": {
+    "rawColors": true,
+    "inventedComponents": true,
+    "inventedProps": true
+  }
+}

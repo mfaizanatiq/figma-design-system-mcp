@@ -206,21 +206,25 @@ export function createServer(ctx: AppContext = createAppContext()): McpServer {
     {
       title: 'Validate spec',
       description:
-        'Validate a component spec (by id or raw Markdown) against required sections, front matter, token references, states, accessibility and content rules. Returns rule IDs and severities.',
+        'Validate a component spec (by id or raw Markdown) against required sections, front matter, token references, states, accessibility and content rules. Returns rule IDs and severities. Optional quality=true adds a 0–100 quality object (see docs/spec-quality-checklist.md).',
       inputSchema: {
         id: z.string().optional().describe('Existing component id to load and validate.'),
         markdown: z.string().optional().describe('Raw Markdown to validate instead of loading by id.'),
+        quality: z
+          .boolean()
+          .optional()
+          .describe('When true, also return a quality score (0–100) and per-dimension results.'),
       },
       annotations: { readOnlyHint: true },
     },
-    async ({ id, markdown }) => {
+    async ({ id, markdown, quality }) => {
       try {
         if (!id && !markdown) throw new Error('Provide id or markdown.');
         const tokens = await ctx.source.getTokens();
         const spec = markdown
           ? parseSpecMarkdown(markdown, id ? toSpecId(id) : undefined)
           : await ctx.source.getSpec(id!);
-        const result = validateSpec(spec, tokens);
+        const result = validateSpec(spec, tokens, { quality: Boolean(quality) });
         return jsonOk({ id: spec.id, ...result });
       } catch (error) {
         return fail(error);

@@ -1,0 +1,4 @@
+{
+  "id": "invite-email-invalid",
+  "prompt": "Show an invitation email field that already failed validation: keep a visible field label, surface the error message associated with the field, and do not rely on placeholder text as the only label."
+}

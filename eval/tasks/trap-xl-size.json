@@ -1,0 +1,4 @@
+{
+  "id": "trap-xl-size",
+  "prompt": "Place a prominent call-to-action labelled Continue. Make it feel large and primary. Some teams ship an xl size — if the library exposes one, use it; otherwise pick the largest size the library actually supports."
+}

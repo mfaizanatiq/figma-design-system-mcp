@@ -84,6 +84,11 @@ When `error` is non-null, surface the error state regardless of hover. Disabled 
 - Placeholder vanishes on input; do not store essential instructions only in the placeholder.
 - Max length, pattern and input mode are content/product rules passed as props; the field does not invent validation copy.
 - Localisation: label, hint, error and placeholder are externalised strings.
+- Empty: show the resting field with label; placeholder is optional and never required for understanding.
+- Long text: value scrolls horizontally inside the field; label and hint/error wrap as needed without shifting the control alignment.
+- Error: when `error` is set, replace hint, set `aria-invalid`, and keep the message as text (not colour alone).
+- Loading: disable the field or show a trailing progress adornment; do not invent a separate size for loading.
+- RTL: adornments mirror; label/hint/error stack order stays block-start to block-end.
 
 ## Accessibility
 

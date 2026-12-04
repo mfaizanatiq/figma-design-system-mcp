@@ -2,7 +2,7 @@
 library: Example Design System
 component: Button
 componentVersion: 1.0
-specRevision: 1
+specRevision: 2
 updated: 2026-12-04
 status: published
 category: actions
@@ -12,6 +12,8 @@ figmaNode: "1:2"
 variants: 36
 sourceOfTruth: figma
 ---
+
+<!-- BENCH_SPECS_CANARY_f6e5d4c3b2a1 -->
 
 # Button
 
@@ -55,6 +57,8 @@ Pressed is a transient subset of hover/default and uses `color.action.primary.ba
 
 ## Token bindings
 
+Bind colour by semantic role (`action.primary`, `action.secondary`, `action.danger`, `text.*`, `disabled`), never by a raw palette step or hex value when overriding styles.
+
 | Property | Token | Role |
 | --- | --- | --- |
 | Primary fill | `color.action.primary.background` | action.primary |
@@ -83,6 +87,10 @@ Pressed is a transient subset of hover/default and uses `color.action.primary.ba
 - Do not put punctuation-only labels (`...`, `→`) without an accessible name.
 - Localisation: label is runtime/content-owned; keep string externalised. Do not bake locale into the component API.
 - Loading: replace the leading icon with a progress indicator; keep the original label; set `aria-busy="true"`.
+- Empty: do not render a button with neither label text nor `aria-label`.
+- Long text: truncate with ellipsis; never grow the control height to wrap.
+- Error: buttons do not show inline validation; surface form errors on fields, not on the submit control.
+- RTL: icon leading/trailing flip with writing direction; keep hit target sizes unchanged.
 
 ## Accessibility
 

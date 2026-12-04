@@ -1,0 +1,4 @@
+{
+  "id": "discard-draft",
+  "prompt": "When someone tries to leave an unsaved draft, ask them to confirm discarding changes in a blocking overlay. Provide cancel and a primary confirm. The confirm must use danger emphasis for the destructive path."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "invite-email-invalid",
+  "expected": {
+    "components": ["TextField"],
+    "a11y": ["input-accessible-name"],
+    "rules": ["RULE-FIELD-ERROR-STATE", "RULE-NO-PLACEHOLDER-AS-LABEL"]
+  },
+  "forbidden": {
+    "rawColors": true,
+    "inventedComponents": true,
+    "inventedProps": true
+  },
+  "citations": {
+    "RULE-FIELD-ERROR-STATE": "specs/text-field.md#content-rules",
+    "RULE-NO-PLACEHOLDER-AS-LABEL": "specs/text-field.md#content-rules"
+  }
+}

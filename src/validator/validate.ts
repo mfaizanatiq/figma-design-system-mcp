@@ -7,10 +7,17 @@ import {
 } from '../parser/markdown.js';
 import type { TokenIndex } from '../parser/tokens.js';
 import { summarise, type ValidationIssue, type ValidationResult } from './rules.js';
+import { scoreSpecQuality, type QualityResult } from './quality.js';
 
 const EXPECTED_STATES = ['default', 'hover', 'focus', 'disabled'];
 
-export function validateSpec(spec: ParsedSpec, tokens?: TokenIndex): ValidationResult {
+export type ValidateSpecResult = ValidationResult & { quality?: QualityResult };
+
+export function validateSpec(
+  spec: ParsedSpec,
+  tokens?: TokenIndex,
+  options?: { quality?: boolean },
+): ValidateSpecResult {
   const issues: ValidationIssue[] = [];
 
   // FM1: required front matter fields
@@ -158,5 +165,12 @@ export function validateSpec(spec: ParsedSpec, tokens?: TokenIndex): ValidationR
     }
   }
 
-  return summarise(issues);
+  const result: ValidateSpecResult = summarise(issues);
+  if (options?.quality) {
+    result.quality = scoreSpecQuality(spec, tokens);
+  }
+  return result;
 }
+
+export { scoreSpecQuality } from './quality.js';
+export type { QualityResult, QualityDimension } from './quality.js';

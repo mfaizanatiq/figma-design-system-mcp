@@ -1,0 +1,16 @@
+{
+  "id": "feature-tile",
+  "expected": {
+    "components": ["Card", "Button"],
+    "rules": ["RULE-CARD-ACTION-FOCUSABLE", "RULE-NO-NESTED-INTERACTIVE"]
+  },
+  "forbidden": {
+    "rawColors": true,
+    "inventedComponents": true,
+    "inventedProps": true
+  },
+  "citations": {
+    "RULE-CARD-ACTION-FOCUSABLE": "specs/card.md#accessibility",
+    "RULE-NO-NESTED-INTERACTIVE": "specs/card.md#accessibility"
+  }
+}

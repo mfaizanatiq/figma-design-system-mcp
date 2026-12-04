@@ -72,6 +72,11 @@ Indeterminate is a visual/ARIA state for parent groups; clicking an indeterminat
 - Keep labels actionable and positive ("Send me updates") rather than ambiguous.
 - Do not rely on colour alone to show checked vs unchecked.
 - Localisation: label string is externalised; mark artwork is not localised.
+- Empty: never ship a checkbox without a label (or a group legend plus per-option labels).
+- Long text: label wraps to two lines max; keep the box top-aligned with the first line.
+- Error: when the choice is required and missing, announce via group-level error text — do not recolour the box alone.
+- Loading: prefer disabling the control while a save is in flight rather than a separate loading variant.
+- RTL: box and label swap inline sides with writing direction.
 
 ## Accessibility
 

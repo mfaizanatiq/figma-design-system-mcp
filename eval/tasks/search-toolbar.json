@@ -1,0 +1,4 @@
+{
+  "id": "search-toolbar",
+  "prompt": "Add a compact toolbar control that runs a search when activated. The label should read Search. Prefer a secondary look and the small size so it fits a dense bar."
+}

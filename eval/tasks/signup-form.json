@@ -1,0 +1,4 @@
+{
+  "id": "signup-form",
+  "prompt": "Build a signup form with an email address field and a marketing opt-in. Include a control to submit the form. Prefer the library's single-line text entry and binary choice patterns."
+}

@@ -1,0 +1,4 @@
+{
+  "id": "overflow-summary",
+  "prompt": "Create a content surface whose title is deliberately very long for the available width, and which has no description copy. Follow the library's rules for long titles and for empty descriptions — do not invent placeholder dashes."
+}

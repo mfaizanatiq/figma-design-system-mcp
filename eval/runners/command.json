@@ -1,0 +1,11 @@
+{
+  "id": "command",
+  "description": "Generic CLI adapter. Replace command with any agent that accepts a prompt file and writes Solution.tsx.",
+  "command": "my-agent --prompt {promptFile} --cwd {workdir}",
+  "output": {
+    "kind": "file",
+    "path": "Solution.tsx",
+    "fallbackStdoutFence": "tsx"
+  },
+  "timeoutMs": 600000
+}

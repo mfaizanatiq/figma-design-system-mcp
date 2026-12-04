@@ -1,0 +1,4 @@
+{
+  "id": "project-summary",
+  "prompt": "Create a summary tile for a project with a title, a short description, and one action to open details. Use a contained surface that groups the content."
+}

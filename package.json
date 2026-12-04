@@ -34,6 +34,12 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "smoke": "node scripts/smoke.mjs",
+    "bench:build": "tsc -p eval/tsconfig.json",
+    "bench": "npm run bench:build && node eval/run.mjs",
+    "bench:dry": "npm run bench:build && node eval/run.mjs --dry-run",
+    "bench:report": "node eval/report.mjs",
+    "bench:regrade": "npm run bench:build && node eval/regrade.mjs",
+    "bench:spec-quality": "npm run build && node scripts/bench-spec-quality.mjs",
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
@@ -42,6 +48,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.13.10",
+    "@types/react": "^19.3.3",
     "typescript": "^5.8.2",
     "vitest": "^3.0.9"
   },

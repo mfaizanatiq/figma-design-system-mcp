@@ -1,0 +1,4 @@
+{
+  "id": "confirm-delete",
+  "prompt": "Users need to confirm before permanently removing a project. Show a focused overlay that explains the consequence, offers a way to cancel, and a clear destructive confirm control. Keep the surface small for a short confirmation."
+}

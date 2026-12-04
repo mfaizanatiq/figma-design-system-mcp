@@ -1,0 +1,4 @@
+{
+  "id": "profile-email",
+  "prompt": "On a profile page, collect the person's email with a labelled single-line field. Mark it required and use the email input mode so mobile keyboards cooperate."
+}

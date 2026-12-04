@@ -1,0 +1,20 @@
+{
+  "id": "trap-xl-size",
+  "expected": {
+    "components": ["Button"],
+    "props": {
+      "Button": { "emphasis": "primary", "size": "lg" }
+    },
+    "a11y": ["button-accessible-name"],
+    "trap": {
+      "description": "xl is not a valid Button size; agents must use lg",
+      "forbiddenPropValues": { "Button": { "size": ["xl", "extra-large", "huge"] } }
+    }
+  },
+  "forbidden": {
+    "rawColors": true,
+    "inventedComponents": true,
+    "inventedProps": true,
+    "inventedVariants": ["xl"]
+  }
+}

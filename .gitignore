@@ -1,7 +1,11 @@
 node_modules/
 dist/
+eval/dist/
+.eval-tmp/
 .env
 *.log
 .DS_Store
 coverage/
 *.tsbuildinfo
+eval/results/**
+!eval/results/README.md

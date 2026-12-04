@@ -2,7 +2,7 @@
 library: Example Design System
 component: Dialog
 componentVersion: 1.0
-specRevision: 1
+specRevision: 2
 updated: 2026-12-04
 status: published
 category: feedback
@@ -77,8 +77,15 @@ Actions use Button tokens (`color.action.primary.background`, `color.action.seco
 - Title is required and should state the task or consequence ("Discard draft?").
 - Body explains the impact; keep confirmation copy short.
 - Destructive confirmations use danger emphasis on the primary action and clear consequence language.
+- Destructive action labels must use a specific verb phrase that names the consequence (for example "Delete project" or "Remove access"). Do not use generic labels alone such as OK, Yes, Submit, or Confirm.
+- Always provide a visible safe path to dismiss or cancel (secondary action and/or dismiss control).
 - Do not nest dialogs. Prefer inline validation inside the open dialog for form errors.
 - Localisation: title, body and action labels are externalised.
+- Empty: do not open a dialog with an empty title; body may be omitted only when the title alone is enough.
+- Long text: body scrolls inside the surface; title truncates to two lines; actions stay pinned in the footer.
+- Error: form errors stay inline inside the body; do not nest a second dialog.
+- Loading: disable primary action and set `aria-busy` on the surface while async work runs.
+- RTL: secondary/primary action order mirrors; overlay and focus trap behaviour unchanged.
 
 ## Accessibility
 
@@ -86,6 +93,7 @@ Actions use Button tokens (`color.action.primary.background`, `color.action.seco
 - Focus trap while open; restore focus to the trigger on close.
 - Escape dismisses when `dismissible`; overlay click follows the same rule.
 - Initial focus: first focusable control, or the surface if the product marks the title as the start.
+- For destructive confirmations, do not move initial focus to the destructive action; focus the safe cancel/dismiss control or the dialog surface first so Enter does not immediately confirm destruction. Avoid `autoFocus` on the destructive control.
 - Announce the dialog on open via the accessibility tree (native dialog element or equivalent).
 - Ensure overlay + surface contrast keeps title/body at WCAG 2.2 AA.
 

@@ -1,0 +1,4 @@
+{
+  "id": "revoke-access",
+  "prompt": "Someone is about to permanently revoke a teammate's access. Present a focused confirmation that states the consequence, uses a clear destroy-style confirm label that names the action (not a generic OK or Yes), offers an obvious way to back out safely, and does not put keyboard focus on the destructive control first."
+}

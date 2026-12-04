@@ -1,0 +1,15 @@
+{
+  "id": "search-toolbar",
+  "expected": {
+    "components": ["Button"],
+    "props": {
+      "Button": { "emphasis": "secondary", "size": "sm" }
+    },
+    "a11y": ["button-accessible-name"]
+  },
+  "forbidden": {
+    "rawColors": true,
+    "inventedComponents": true,
+    "inventedProps": true
+  }
+}

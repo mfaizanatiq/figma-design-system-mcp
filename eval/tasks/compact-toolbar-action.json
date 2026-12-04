@@ -1,0 +1,4 @@
+{
+  "id": "compact-toolbar-action",
+  "prompt": "Add a compact toolbar control that only shows a trash glyph (no visible text label). It must still expose an accessible name for assistive technology."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "project-summary",
+  "expected": {
+    "components": ["Card", "Button"],
+    "props": {},
+    "a11y": ["card-heading"]
+  },
+  "forbidden": {
+    "rawColors": true,
+    "inventedComponents": true,
+    "inventedProps": true
+  }
+}

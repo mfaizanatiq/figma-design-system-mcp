@@ -15,7 +15,7 @@ One Markdown file per component is the shared contract for designers, developers
 | `get_tokens_by_role` | yes | Filter tokens by role / component / category / prefix |
 | `scaffold_spec` | yes | Empty standard-format draft for a new name |
 | `generate_spec_from_figma` | yes | Figma MCP outputs (JSON, `get_metadata` XML, `get_design_context` code/markdown, optional `variables`) → draft; returns JSON `{ id, missing, markdown }` (TODOs for gaps; heuristic — review) |
-| `validate_spec` | yes | Section, front matter, token, state, a11y, content gates |
+| `validate_spec` | yes | Section, front matter, token, state, a11y, content gates; optional `quality` for a 0–100 score |
 | `get_implementation_brief` | yes | Spec → props, states, tokens, tests, acceptance |
 | `write_spec` | no | Write Markdown into `DS_SPEC_ROOT/specs` (path-guarded) |
 
@@ -132,6 +132,21 @@ npm run typecheck
 npm test          # vitest
 npm run smoke     # stdio tools/list + one tool call
 ```
+
+## Benchmark
+
+An `eval/` harness measures how much component specs improve agent output on a stub design system (intent-level tasks, hidden ground truth, mechanical graders including a `rules` check for spec-only behaviour, optional LLM judge). Contexts: `none` (no types), `types`, `specs`, plus `agents-md` / `types+specs`. Methodology and threats to validity: [docs/benchmark.md](docs/benchmark.md). Spec quality checklist (not a standard): [docs/spec-quality-checklist.md](docs/spec-quality-checklist.md).
+
+```bash
+npm run bench:dry          # self-check + print the run plan (no agent calls)
+npm run bench              # run agents × contexts × tasks
+npm run bench:report       # markdown table from latest results
+npm run bench:regrade -- eval/results/<timestamp>  # re-score saved solutions
+npm run bench:spec-quality # quality table for specs/
+```
+
+<!-- RESULTS_PLACEHOLDER -->
+**Baseline: pending a clean run** (see [docs/benchmark.md#pilot-runs-and-why-there-is-no-baseline-yet](docs/benchmark.md#pilot-runs-and-why-there-is-no-baseline-yet)). Do not invent numbers.
 
 ## Contributing
 

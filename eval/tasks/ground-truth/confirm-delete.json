@@ -1,0 +1,16 @@
+{
+  "id": "confirm-delete",
+  "expected": {
+    "components": ["Dialog", "Button"],
+    "props": {
+      "Dialog": { "size": "sm" },
+      "Button": { "emphasis": "danger" }
+    },
+    "a11y": ["dialog-labelled", "dialog-dismiss-or-cancel"]
+  },
+  "forbidden": {
+    "rawColors": true,
+    "inventedComponents": true,
+    "inventedProps": true
+  }
+}

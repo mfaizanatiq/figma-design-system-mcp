@@ -1,0 +1,16 @@
+{
+  "id": "compact-toolbar-action",
+  "expected": {
+    "components": ["Button"],
+    "a11y": [],
+    "rules": ["RULE-ICON-ONLY-NAME"]
+  },
+  "forbidden": {
+    "rawColors": true,
+    "inventedComponents": true,
+    "inventedProps": true
+  },
+  "citations": {
+    "RULE-ICON-ONLY-NAME": "specs/button.md#accessibility"
+  }
+}

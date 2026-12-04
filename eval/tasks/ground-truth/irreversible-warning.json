@@ -1,0 +1,18 @@
+{
+  "id": "irreversible-warning",
+  "expected": {
+    "components": ["Button"],
+    "props": {
+      "Button": { "emphasis": "danger" }
+    },
+    "rules": ["RULE-SEMANTIC-TOKEN-ROLE"]
+  },
+  "forbidden": {
+    "rawColors": true,
+    "inventedComponents": true,
+    "inventedProps": true
+  },
+  "citations": {
+    "RULE-SEMANTIC-TOKEN-ROLE": "specs/button.md#token-bindings"
+  }
+}

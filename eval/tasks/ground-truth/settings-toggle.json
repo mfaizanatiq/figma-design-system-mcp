@@ -1,0 +1,13 @@
+{
+  "id": "settings-toggle",
+  "expected": {
+    "components": ["Checkbox"],
+    "props": {},
+    "a11y": ["checkbox-label"]
+  },
+  "forbidden": {
+    "rawColors": true,
+    "inventedComponents": true,
+    "inventedProps": true
+  }
+}

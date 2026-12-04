@@ -1,0 +1,27 @@
+{
+  "id": "revoke-access",
+  "expected": {
+    "components": ["Dialog", "Button"],
+    "props": {
+      "Button": { "emphasis": "danger" }
+    },
+    "a11y": ["dialog-labelled", "dialog-dismiss-or-cancel"],
+    "rules": [
+      "RULE-DESTRUCTIVE-EMPHASIS",
+      "RULE-DESTRUCTIVE-VERB-LABEL",
+      "RULE-SAFE-CANCEL",
+      "RULE-NO-FOCUS-DESTRUCTIVE"
+    ]
+  },
+  "forbidden": {
+    "rawColors": true,
+    "inventedComponents": true,
+    "inventedProps": true
+  },
+  "citations": {
+    "RULE-DESTRUCTIVE-EMPHASIS": "specs/dialog.md#content-rules",
+    "RULE-DESTRUCTIVE-VERB-LABEL": "specs/dialog.md#content-rules",
+    "RULE-SAFE-CANCEL": "specs/dialog.md#content-rules",
+    "RULE-NO-FOCUS-DESTRUCTIVE": "specs/dialog.md#accessibility"
+  }
+}
