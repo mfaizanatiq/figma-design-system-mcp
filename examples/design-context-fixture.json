@@ -1,0 +1,61 @@
+{
+  "name": "Button",
+  "fileKey": "FILE_KEY",
+  "nodeId": "1:2",
+  "summary": "Primary action control used in forms and toolbars.",
+  "componentPropertyDefinitions": [
+    {
+      "name": "emphasis",
+      "values": ["primary", "secondary", "danger"],
+      "defaultValue": "primary"
+    },
+    {
+      "name": "size",
+      "values": ["sm", "md", "lg"],
+      "defaultValue": "md"
+    },
+    {
+      "name": "state",
+      "values": ["default", "hover", "focus", "disabled"],
+      "defaultValue": "default"
+    }
+  ],
+  "variants": [
+    {
+      "name": "emphasis=primary, size=md, state=default",
+      "nodeId": "1:10",
+      "properties": { "emphasis": "primary", "size": "md", "state": "default" }
+    },
+    {
+      "name": "emphasis=primary, size=md, state=hover",
+      "nodeId": "1:11",
+      "properties": { "emphasis": "primary", "size": "md", "state": "hover" }
+    },
+    {
+      "name": "emphasis=secondary, size=md, state=default",
+      "nodeId": "1:12",
+      "properties": { "emphasis": "secondary", "size": "md", "state": "default" }
+    }
+  ],
+  "states": ["default", "hover", "focus", "disabled"],
+  "anatomy": ["root", "leading icon", "label", "trailing icon"],
+  "tokens": [
+    {
+      "property": "fill",
+      "path": "color.action.primary.background",
+      "value": "#2563EB"
+    },
+    {
+      "property": "radius",
+      "path": "radius.md",
+      "value": "8px"
+    },
+    {
+      "property": "padding-inline",
+      "path": "space.400",
+      "value": "16px"
+    }
+  ],
+  "textLayers": ["Continue", "Cancel"],
+  "notes": "Draft fixture for generate_spec_from_figma smoke tests."
+}

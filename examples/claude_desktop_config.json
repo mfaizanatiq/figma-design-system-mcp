@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "figma": {
+      "command": "npx",
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": ""
+      }
+    },
+    "design-system-spec": {
+      "command": "npx",
+      "args": ["-y", "design-system-spec-mcp"],
+      "env": {
+        "DS_SPEC_ROOT": "/absolute/path/to/your/design-system",
+        "FIGMA_TOKEN": ""
+      }
+    }
+  }
+}
